@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Digital Security</title>
-<meta name="description" content="Dark-theme website for a penetration testing and cybersecurity firm. A draggable 3D globe shows simulated internet traffic and blocked attacks between city nodes with a live log feed. A hooded figure at a glowing laptop runs an interactive hacker terminal, with Matrix-style rain, a server corridor and a rainy neon skyline as cinematic scenes. Also a services list, an engagement method, a sample finding and a scoping brief builder. Similar to a cyberpunk security company landing page.">
+<meta name="description" content="Dark-theme website for a penetration testing and cybersecurity firm. A draggable 3D globe shows simulated internet traffic and blocked attacks between city nodes with a live log feed. A hooded figure with a laptop in front of walls of scrolling code sits beside an interactive hacker terminal, with Matrix-style rain, a server corridor and a rainy neon skyline as cinematic scenes. Also a services list, an engagement method, a sample finding and a scoping brief builder. Similar to a cyberpunk security company landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
@@ -94,12 +94,17 @@ canvas{display:block}
 .svc p{margin:0;color:var(--mute);font-size:.97rem}
 
 /* laptop scene */
-.stage{position:relative;container-type:inline-size;max-width:1100px;margin-inline:auto;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);background:#03060a}
-.scene{position:absolute;inset:0;width:100%;height:100%;will-change:transform;transition:transform .25s ease-out}
-.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 62%,transparent 38%,rgba(2,4,8,.88) 100%),repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
-.laptop{position:absolute;z-index:2;left:50%;bottom:3%;width:54cqw;transform:translateX(-50%);filter:drop-shadow(0 0 5cqw rgba(56,225,245,.28))}
-.lid{background:#080b10;border:1px solid #1b2733;border-radius:1.2cqw 1.2cqw 0 0;padding:1cqw 1cqw .7cqw}
-.screen{aspect-ratio:16/9;display:flex;flex-direction:column;background:#030a10;overflow:hidden;font:400 1.32cqw/1.5 var(--mono);color:var(--ink);cursor:text}
+.duo{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(14px,2vw,26px);align-items:stretch;max-width:1240px;margin-inline:auto}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+.photo{position:relative;margin:0;overflow:hidden;background:#030a1c;border:1px solid var(--line);aspect-ratio:725/652;min-width:0}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.03);transition:transform .35s ease-out}
+.photo canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 15%,transparent 29%,transparent 71%,#000 85%,#000 100%);mask-image:linear-gradient(90deg,#000 0,#000 15%,transparent 29%,transparent 71%,#000 85%,#000 100%)}
+.photo::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px rgba(4,7,12,.8);background:linear-gradient(0deg,rgba(4,7,12,.45),transparent 26%)}
+.term{display:flex;flex-direction:column;min-width:0;background:#040c18;border:1px solid var(--line);font:400 14px/1.6 var(--mono);color:var(--ink);cursor:text;box-shadow:0 0 60px rgba(56,225,245,.08);transition:box-shadow .3s}
+.term.hot{box-shadow:0 0 90px rgba(56,225,245,.28)}
+.tout{min-height:280px}
+.tbar{font-size:12px}
+.tin{padding:.7em .9em}
 .tbar{display:flex;align-items:center;gap:.5em;padding:.5em .8em;background:#0a1620;border-bottom:1px solid #12222f;color:var(--mute);font-size:.82em;white-space:nowrap;overflow:hidden}
 .tbar i{width:.7em;height:.7em;border-radius:50%;background:#26394a;flex:none}
 .tbar i:nth-child(1){background:var(--threat)}.tbar i:nth-child(2){background:var(--warn)}.tbar i:nth-child(3){background:var(--ok)}
@@ -111,21 +116,15 @@ canvas{display:block}
 .ps{color:var(--accent);white-space:nowrap}
 .ps b{color:var(--mute);font-weight:400}
 .tin input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font:inherit;caret-color:var(--accent);padding:0}
-.base{height:1.7cqw;margin:0 -3.2cqw;background:linear-gradient(#27323d,#0b1016);border-radius:0 0 2.4cqw 2.4cqw/0 0 .9cqw .9cqw;position:relative}
-.base::after{content:"";position:absolute;left:50%;top:0;width:10cqw;height:.5cqw;transform:translateX(-50%);background:#0b1016;border-radius:0 0 .6cqw .6cqw}
-.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:1100px;margin:18px auto 0;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:1240px;margin:18px auto 0;align-items:center}
 .chips .lab{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-right:4px}
 .chip{font:500 13px var(--mono);padding:8px 13px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;border-radius:2px}
 .chip:hover{color:var(--accent);border-color:var(--accent)}
 .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
-@media(max-width:720px){
-  .stage{aspect-ratio:4/5}
-  .laptop{width:95cqw;bottom:2.5%}
-  .lid{padding:1.6cqw 1.6cqw 1cqw;border-radius:2.4cqw 2.4cqw 0 0}
-  .screen{font-size:2.95cqw}
-  .base{height:3cqw;margin:0 -3cqw}
-  .tin input{font-size:16px}
+@media(max-width:860px){
+  .tout{min-height:260px;max-height:340px}
 }
+.tin input{font-size:16px}
 
 /* bands */
 .band{position:relative;overflow:hidden;border-block:1px solid var(--line);min-height:clamp(280px,36vw,440px);display:flex;align-items:center;background:#03060a}
@@ -166,12 +165,6 @@ footer p{margin:0;max-width:64ch}
 .feed .fl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:fin .4s ease-out}
 .fl.bad{color:#ff8f80}.fl.ok{color:#7fdfee}.fl.dim{color:var(--mute)}
 @keyframes fin{from{opacity:0;transform:translateY(6px)}}
-.laptop{transition:filter .3s}
-.breathe{animation:breathe 5.5s ease-in-out infinite;transform-origin:402px 500px}
-@keyframes breathe{50%{transform:translateY(-1.6px)}}
-.lens{animation:glint 4.5s ease-in-out infinite}
-@keyframes glint{0%,100%{opacity:.85}45%{opacity:1}52%{opacity:.6}}
-.stage.hot .laptop{filter:drop-shadow(0 0 7cqw rgba(56,225,245,.5))}
 @media(max-width:920px){.globe-col{order:-1}}
 .band.city{align-items:flex-start;padding-block:clamp(36px,6vw,80px);min-height:clamp(400px,46vw,540px)}
 .report{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -290,78 +283,15 @@ footer p{margin:0;max-width:64ch}
       <h2>Watch a test run, then run one yourself.</h2>
       <p>This terminal is a simulation against a fictional target. Type <code>help</code> or tap a command below.</p>
     </header>
-    <div class="stage" id="stage">
-      <svg class="scene" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060a"/><stop offset="1" stop-color="#0b1824"/></linearGradient>
-          <linearGradient id="hoodfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04070b"/><stop offset=".5" stop-color="#091119"/><stop offset="1" stop-color="#173240"/></linearGradient>
-          <linearGradient id="deskfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a141d"/><stop offset="1" stop-color="#03060a"/></linearGradient>
-          <radialGradient id="glow" cx="400" cy="330" r="320" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#38e1f5" stop-opacity=".5"/><stop offset="1" stop-color="#38e1f5" stop-opacity="0"/></radialGradient>
-          <radialGradient id="backlight" cx="402" cy="140" r="250" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2d7f9c" stop-opacity=".55"/><stop offset=".55" stop-color="#16465c" stop-opacity=".22"/><stop offset="1" stop-color="#16465c" stop-opacity="0"/></radialGradient>
-          <radialGradient id="lining" cx="402" cy="124" r="84" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000"/><stop offset=".6" stop-color="#010306"/><stop offset="1" stop-color="#14303f"/></radialGradient>
-          <radialGradient id="faceshade" cx="402" cy="125" r="90" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#03070b"/></radialGradient>
-          <filter id="b6" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter>
-          <filter id="b28" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="26"/></filter>
-                    <linearGradient id="rimtop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfeaf7" stop-opacity=".75"/><stop offset=".5" stop-color="#7fdcef" stop-opacity=".22"/><stop offset="1" stop-color="#7fdcef" stop-opacity="0"/></linearGradient>
-          <linearGradient id="cone" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#38e1f5" stop-opacity=".4"/><stop offset="1" stop-color="#38e1f5" stop-opacity="0"/></linearGradient>
-          <linearGradient id="cavity" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".62" stop-color="#02060a"/><stop offset="1" stop-color="#0c2a38"/></linearGradient>
-          <linearGradient id="lip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05090d"/><stop offset=".55" stop-color="#0d1c26"/><stop offset="1" stop-color="#4fb9cf"/></linearGradient>
-          <linearGradient id="lensfill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fe3f5" stop-opacity=".42"/><stop offset="1" stop-color="#1b6477" stop-opacity=".16"/></linearGradient>
-          <filter id="b4" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
-          <filter id="b14" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
-          <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .6  0 0 0 0 .75  0 0 0 0 .8  0 0 0 .9 -.3"/></filter>
-          <clipPath id="fig"><path d="M96 500L112 322C128 262 212 228 316 206C306 186 308 170 316 156C312 128 318 96 336 70C356 40 380 28 402 28C424 28 448 40 468 70C486 96 492 128 488 156C496 170 498 186 488 206C592 228 676 262 692 322L708 500Z"/></clipPath>
-        </defs>
-        <rect width="800" height="500" fill="url(#wall)"/>
-        <g id="bokeh" filter="url(#b6)"></g>
-        <g fill="#03060a" opacity=".82">
-          <rect y="40" width="800" height="12"/><rect y="66" width="800" height="12"/><rect y="92" width="800" height="12"/><rect y="118" width="800" height="12"/><rect y="144" width="800" height="12"/><rect y="170" width="800" height="12"/><rect y="196" width="800" height="12"/><rect y="222" width="800" height="12"/><rect y="248" width="800" height="12"/><rect y="274" width="800" height="12"/>
-        </g>
-        <circle cx="402" cy="140" r="250" fill="url(#backlight)"/>
-        <rect y="436" width="800" height="64" fill="url(#deskfill)"/>
-        <path d="M0 436H800" stroke="#38e1f5" stroke-opacity=".18"/>
-        <ellipse cx="400" cy="446" rx="300" ry="20" fill="#38e1f5" opacity=".3" filter="url(#b28)"/>
-        <g class="breathe">
-        <path d="M96 500L112 322C128 262 212 228 316 206C306 186 308 170 316 156C312 128 318 96 336 70C356 40 380 28 402 28C424 28 448 40 468 70C486 96 492 128 488 156C496 170 498 186 488 206C592 228 676 262 692 322L708 500Z" fill="url(#hoodfill)"/>
-        <path d="M402 28C424 28 448 40 468 70C486 96 492 128 488 156C496 170 498 186 488 206" fill="none" stroke="url(#rimtop)" stroke-width="5" opacity=".5" filter="url(#b4)"/>
-        <path d="M316 206C306 186 308 170 316 156C312 128 318 96 336 70C356 40 380 28 402 28C424 28 448 40 468 70C486 96 492 128 488 156C496 170 498 186 488 206" fill="none" stroke="url(#rimtop)" stroke-width="1.6"/>
-        <path d="M112 322C128 262 212 228 316 206M692 322C676 262 592 228 488 206" fill="none" stroke="url(#rimtop)" stroke-width="1.4" opacity=".7"/>
-        <g clip-path="url(#fig)">
-          <rect width="800" height="500" fill="url(#glow)" opacity=".6"/>
-          <path d="M200 232L604 232L452 70L352 70Z" fill="url(#cone)" filter="url(#b14)"/>
-        </g>
-        <g fill="none" stroke-linecap="round">
-          <g stroke="#010204" stroke-width="3.5" opacity=".4"><path d="M318 176C296 200 268 214 232 232"/><path d="M486 176C508 200 536 214 572 232"/><path d="M136 330C170 292 224 268 290 250"/><path d="M668 330C634 292 580 268 514 250"/></g>
-          <g stroke="#7fdcef" stroke-width="1.4" opacity=".16"><path d="M324 184C304 206 280 218 246 236"/><path d="M480 184C500 206 524 218 558 236"/><path d="M142 338C176 300 228 276 296 258"/><path d="M662 338C628 300 576 276 508 258"/></g>
-        </g>
-        <path d="M402 70C436 70 458 98 458 132C458 162 440 184 402 186C364 184 346 162 346 132C346 98 368 70 402 70Z" fill="url(#cavity)"/>
-        <path d="M402 70C436 70 458 98 458 132C458 162 440 184 402 186C364 184 346 162 346 132C346 98 368 70 402 70Z" fill="none" stroke="url(#lip)" stroke-width="5"/>
-        <g filter="url(#b4)">
-          <ellipse cx="402" cy="172" rx="28" ry="12" fill="#5bd8ee" opacity=".22"/>
-          <ellipse cx="380" cy="150" rx="12" ry="17" fill="#38e1f5" opacity=".08"/><ellipse cx="424" cy="150" rx="12" ry="17" fill="#38e1f5" opacity=".08"/>
-          <ellipse cx="402" cy="142" rx="6" ry="12" fill="#7fe8f7" opacity=".2"/>
-          <path d="M386 160C396 165 408 165 418 160" fill="none" stroke="#020406" stroke-width="3" opacity=".75"/>
-        </g>
-        <g class="lens">
-          <rect x="361" y="108" width="35" height="18" rx="7" fill="url(#lensfill)" stroke="#8fe9f7" stroke-opacity=".55" stroke-width="1"/>
-          <rect x="408" y="108" width="35" height="18" rx="7" fill="url(#lensfill)" stroke="#8fe9f7" stroke-opacity=".55" stroke-width="1"/>
-          <path d="M396 114C400 112 404 112 408 114M361 113L344 110M443 113L460 110" fill="none" stroke="#8fe9f7" stroke-opacity=".5" stroke-width="1"/>
-          <g stroke="#e8fbff" stroke-opacity=".6" stroke-width="1.2" stroke-linecap="round"><path d="M366 114H383M366 118H378M366 122H388"/><path d="M413 114H430M413 118H424M413 122H435"/></g>
-        </g>
-        <g fill="none" stroke-linecap="round"><path d="M388 190C386 208 389 224 387 240" stroke="#b9d3dc" stroke-opacity=".5" stroke-width="2"/><path d="M416 190C418 208 415 224 418 240" stroke="#b9d3dc" stroke-opacity=".5" stroke-width="2"/></g>
-        <circle cx="387" cy="242" r="2.4" fill="#cfe6ee" opacity=".6"/><circle cx="418" cy="242" r="2.4" fill="#cfe6ee" opacity=".6"/>
-        </g>
-        <rect width="800" height="500" filter="url(#grain)" opacity=".55" style="mix-blend-mode:overlay"/>
-      </svg>
-      <div class="laptop">
-        <div class="lid">
-          <div class="screen" id="screen">
-            <div class="tbar"><i></i><i></i><i></i><span>operator@ds: ~/engagements/acme</span></div>
-            <div class="tout" id="tout" role="log" aria-label="Terminal output"></div>
-            <label class="tin"><span class="ps">operator@ds<b>:</b>~$</span><input id="tin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal command"></label>
-          </div>
-        </div>
-        <div class="base"></div>
+    <div class="duo" id="stage">
+      <figure class="photo">
+        <img src="hacker.jpg" width="1100" height="989" alt="A hooded figure holding a laptop in front of walls of glowing code">
+        <canvas id="codewall" aria-hidden="true"></canvas>
+      </figure>
+      <div class="term" id="screen">
+        <div class="tbar"><i></i><i></i><i></i><span>operator@ds: ~/engagements/acme</span></div>
+        <div class="tout" id="tout" role="log" aria-label="Terminal output"></div>
+        <label class="tin"><span class="ps">operator@ds<b>:</b>~$</span><input id="tin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal command"></label>
       </div>
     </div>
     <div class="chips" id="tchips">

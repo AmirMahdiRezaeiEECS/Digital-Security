@@ -325,29 +325,32 @@ function whenVisible(el, frame) {
   $('spin').addEventListener('click', e => { paused = !paused; e.currentTarget.textContent = paused ? 'Resume spin' : 'Pause spin'; });
 })();
 
-/* ---------- laptop scene bokeh ---------- */
+/* ---------- photo parallax, typing glow, code wall ---------- */
 (() => {
-  const g = $('bokeh'), ns = 'http://www.w3.org/2000/svg';
-  let s = 11;
-  const rnd = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const cols = ['#38e1f5', '#38e1f5', '#ff5d4a', '#ffb347', '#6aa8ff', '#e9f8ff'];
-  for (let i = 0; i < 80; i++) {
-    const c = document.createElementNS(ns, 'circle');
-    c.setAttribute('cx', (30 + rnd() * 740).toFixed(1)); c.setAttribute('cy', (40 + rnd() * 250).toFixed(1));
-    c.setAttribute('r', (3 + rnd() * rnd() * 26).toFixed(1)); c.setAttribute('fill', cols[(rnd() * cols.length) | 0]);
-    c.setAttribute('opacity', (.12 + rnd() * .5).toFixed(2)); g.appendChild(c);
-  }
-})();
-
-/* ---------- stage parallax + typing glow ---------- */
-(() => {
-  const stage = $('stage'), scene = stage.querySelector('.scene');
+  const stage = $('stage'), img = stage.querySelector('img'), term = $('screen');
   if (!RM) {
-    stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; scene.style.transform = 'translate(' + (-x * 14).toFixed(1) + 'px,' + (-y * 8).toFixed(1) + 'px) scale(1.04)'; });
-    stage.addEventListener('pointerleave', () => { scene.style.transform = ''; });
+    stage.querySelector('.photo').addEventListener('pointermove', e => { const r = e.currentTarget.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; img.style.transform = 'translate(' + (-x * 16).toFixed(1) + 'px,' + (-y * 10).toFixed(1) + 'px) scale(1.06)'; });
+    stage.querySelector('.photo').addEventListener('pointerleave', () => { img.style.transform = ''; });
   }
   let tm = 0;
-  $('tin').addEventListener('input', () => { stage.classList.add('hot'); clearTimeout(tm); tm = setTimeout(() => stage.classList.remove('hot'), 400); });
+  $('tin').addEventListener('input', () => { term.classList.add('hot'); clearTimeout(tm); tm = setTimeout(() => term.classList.remove('hot'), 400); });
+  const cv = $('codewall'), ctx = cv.getContext('2d');
+  const W = ['0x7f', 'GET /api/v2', 'SELECT *', 'nmap -sV', 'chmod +x', 'ssh root@', 'curl -s', 'payload', '403', 'auth_token', 'exec(', '0xDEAD', 'sudo', './run', 'base64 -d', 'TLS 1.3', 'packet', '127.0.0.1', 'if (!ok)', 'return 0;', 'ACK', 'SYN'];
+  whenVisible(cv, t => {
+    const f = fit(cv), w = f.w, h = f.h; ctx.setTransform(f.d, 0, 0, f.d, 0, 0); ctx.clearRect(0, 0, w, h);
+    const fs = Math.max(9, w / 62), lh = fs * 1.5, cw = fs * 12, cols = Math.ceil(w / cw);
+    ctx.font = fs + 'px "JetBrains Mono",ui-monospace,monospace'; ctx.textBaseline = 'top';
+    for (let c = 0; c < cols; c++) {
+      const sp = .6 + hash(c, 9, 9, 9) * 1.1, sc = (RM ? 40 : t * .0004 * sp) + hash(c, 4, 4, 4) * 50, L0 = Math.floor(sc), fr = sc - L0;
+      for (let r = -1; r <= h / lh + 1; r++) {
+        const L = L0 + r, a = hash(c, L, 1, 1), b = hash(c, L, 2, 2);
+        if (a < .18) continue;
+        const txt = W[(a * 97 | 0) % W.length] + (b > .5 ? ' ' + W[(b * 89 | 0) % W.length] : '');
+        ctx.fillStyle = b > .93 ? 'rgba(210,235,255,.9)' : 'rgba(90,160,255,' + (.2 + a * .4).toFixed(2) + ')';
+        ctx.fillText(txt, c * cw + 4 + (b - .5) * fs * 2, (h / lh - r) * lh - fr * lh - lh * (h / lh % 1));
+      }
+    }
+  });
 })();
 
 /* ---------- city skyline ---------- */
