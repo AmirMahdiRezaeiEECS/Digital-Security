@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Digital Security</title>
+<meta name="description" content="Dark-theme website for a penetration testing and cybersecurity firm. A draggable 3D globe shows simulated internet traffic and blocked attacks between city nodes with a live log feed. A hooded figure at a glowing laptop runs an interactive hacker terminal, with Matrix-style rain, a server corridor and a rainy neon skyline as cinematic scenes. Also a services list, an engagement method, a sample finding and a scoping brief builder. Similar to a cyberpunk security company landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  /* Layout: one dark world. Hero pairs the pitch with a draggable globe; cinematic bands (rain, server hall, hooded figure at a laptop) separate the sections. */
+  --bg:#04070c; --bg-2:#08111a; --panel:#0a131d;
+  --ink:#d9e6f0; --mute:#8197aa; --line:rgba(110,190,230,.16);
+  --accent:#38e1f5; --accent-dim:rgba(56,225,245,.12);
+  --threat:#ff5d4a; --ok:#5ef2a0; --warn:#ffb347;
+  --display:"Chakra Petch","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit}
+.wrap{width:100%;max-width:1240px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+section[id]{scroll-margin-top:76px}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(4,7,12,.74);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px var(--display);letter-spacing:.04em;text-decoration:none}
+.brand svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.6}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--mute)}
+.nav a:hover{color:var(--accent)}
+@media(max-width:760px){.nav a.l{display:none}}
+
+/* shared */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border:1px solid var(--accent);color:var(--accent);background:transparent;font:600 14px var(--display);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:2px;cursor:pointer;transition:box-shadow .2s,background .2s}
+.btn:hover{box-shadow:0 0 24px rgba(56,225,245,.35)}
+.btn.solid{background:var(--accent);color:#031015}
+.btn.sm{padding:8px 12px;font-size:12px}
+.eyebrow{display:flex;align-items:flex-start;gap:10px;margin:0 0 16px;font:500 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.eyebrow::before{content:"";flex:none;margin-top:.28em;width:8px;height:8px;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:blink 1.6s steps(2,jump-none) infinite}
+@keyframes blink{50%{opacity:.25}}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+h2{font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1.1;font-weight:700}
+.sec{padding-block:clamp(56px,8vw,110px)}
+.sec-h{max-width:720px;margin-bottom:clamp(28px,4vw,48px)}
+.sec-h p{color:var(--mute);margin:16px 0 0;max-width:60ch}
+code{font-family:var(--mono);font-size:.9em;color:var(--accent);background:var(--accent-dim);padding:1px 6px;border-radius:2px}
+canvas{display:block}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-block:clamp(28px,5vw,60px) clamp(24px,4vw,56px);background:radial-gradient(ellipse 70% 60% at 72% 48%,rgba(56,225,245,.09),transparent 70%),var(--bg)}
+#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(8px,3vw,40px);align-items:center}
+@media(max-width:920px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.6rem);line-height:1.02;font-weight:700;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--accent);text-shadow:0 0 28px rgba(56,225,245,.5)}
+.hero p.lead{color:var(--mute);font-size:1.08rem;max-width:48ch;margin:22px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.refs{margin:34px 0 0;font:500 11px/1.9 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.refs b{color:var(--ink);font-weight:500}
+.globe-col{min-width:0}
+.globe-wrap{position:relative;width:100%;aspect-ratio:1}
+#globe{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;border-radius:50%}
+#globe:active{cursor:grabbing}
+.hud{position:absolute;font:500 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);pointer-events:none}
+.hud b{display:block;color:var(--ink);font:600 18px/1.2 var(--display);letter-spacing:.02em}
+.hud.tl{top:2%;left:0}
+.hud.bl{bottom:3%;left:0;display:grid;gap:4px}
+.hud.br{bottom:3%;right:0;text-align:right}
+.hud.tr{top:2%;right:0;pointer-events:auto}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:baseline}
+.gtip{position:absolute;z-index:3;pointer-events:none;transform:translate(12px,-120%);padding:5px 9px;background:rgba(4,10,16,.92);border:1px solid var(--accent);font:500 12px var(--mono);color:var(--ink);white-space:nowrap;display:none}
+.ncard{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1px;margin-top:6px;background:var(--line);border:1px solid var(--line)}
+.ncard>div{background:var(--panel);padding:12px 14px;min-width:0}
+.ncard small{display:block;font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.ncard strong{display:block;font:600 17px/1.3 var(--display);overflow-wrap:anywhere}
+@media(max-width:520px){.ncard{grid-template-columns:1fr 1fr}.ncard>div:first-child{grid-column:1/-1}.hud.br{display:none}}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc{background:var(--bg-2);padding:30px 28px 34px;transition:background .25s}
+.svc:hover{background:#0c1824}
+.svc svg{width:30px;height:30px;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:22px}
+.svc h3{font-size:1.25rem;font-weight:600;margin-bottom:10px}
+.svc p{margin:0;color:var(--mute);font-size:.97rem}
+
+/* laptop scene */
+.stage{position:relative;container-type:inline-size;max-width:1100px;margin-inline:auto;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);background:#03060a}
+.scene{position:absolute;inset:0;width:100%;height:100%;will-change:transform;transition:transform .25s ease-out}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 62%,transparent 38%,rgba(2,4,8,.88) 100%),repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+.laptop{position:absolute;z-index:2;left:50%;bottom:3%;width:54cqw;transform:translateX(-50%);filter:drop-shadow(0 0 5cqw rgba(56,225,245,.28))}
+.lid{background:#080b10;border:1px solid #1b2733;border-radius:1.2cqw 1.2cqw 0 0;padding:1cqw 1cqw .7cqw}
+.screen{aspect-ratio:16/9;display:flex;flex-direction:column;background:#030a10;overflow:hidden;font:400 1.32cqw/1.5 var(--mono);color:var(--ink);cursor:text}
+.tbar{display:flex;align-items:center;gap:.5em;padding:.5em .8em;background:#0a1620;border-bottom:1px solid #12222f;color:var(--mute);font-size:.82em;white-space:nowrap;overflow:hidden}
+.tbar i{width:.7em;height:.7em;border-radius:50%;background:#26394a;flex:none}
+.tbar i:nth-child(1){background:var(--threat)}.tbar i:nth-child(2){background:var(--warn)}.tbar i:nth-child(3){background:var(--ok)}
+.tbar span{margin-left:.6em;overflow:hidden;text-overflow:ellipsis}
+.tout{flex:1;min-height:0;overflow-y:auto;padding:.7em .9em;scrollbar-width:thin;scrollbar-color:#1c3446 transparent}
+.ln{white-space:pre-wrap;word-break:break-word}
+.ln.cmd{color:var(--ink)}.ln.acc{color:var(--accent)}.ln.ok{color:var(--ok)}.ln.bad{color:var(--threat)}.ln.warn{color:var(--warn)}.ln.dim{color:var(--mute)}
+.tin{display:flex;align-items:center;gap:.6em;padding:.5em .9em;border-top:1px solid #12222f;background:#050e15}
+.ps{color:var(--accent);white-space:nowrap}
+.ps b{color:var(--mute);font-weight:400}
+.tin input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font:inherit;caret-color:var(--accent);padding:0}
+.base{height:1.7cqw;margin:0 -3.2cqw;background:linear-gradient(#27323d,#0b1016);border-radius:0 0 2.4cqw 2.4cqw/0 0 .9cqw .9cqw;position:relative}
+.base::after{content:"";position:absolute;left:50%;top:0;width:10cqw;height:.5cqw;transform:translateX(-50%);background:#0b1016;border-radius:0 0 .6cqw .6cqw}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:1100px;margin:18px auto 0;align-items:center}
+.chips .lab{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-right:4px}
+.chip{font:500 13px var(--mono);padding:8px 13px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;border-radius:2px}
+.chip:hover{color:var(--accent);border-color:var(--accent)}
+.chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+@media(max-width:720px){
+  .stage{aspect-ratio:4/5}
+  .laptop{width:95cqw;bottom:2.5%}
+  .lid{padding:1.6cqw 1.6cqw 1cqw;border-radius:2.4cqw 2.4cqw 0 0}
+  .screen{font-size:2.95cqw}
+  .base{height:3cqw;margin:0 -3cqw}
+  .tin input{font-size:16px}
+}
+
+/* bands */
+.band{position:relative;overflow:hidden;border-block:1px solid var(--line);min-height:clamp(280px,36vw,440px);display:flex;align-items:center;background:#03060a}
+.band canvas{position:absolute;inset:0;width:100%;height:100%}
+.band::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(4,7,12,.94) 0,rgba(4,7,12,.6) 48%,rgba(4,7,12,.05) 100%)}
+.band .wrap{position:relative;z-index:2}
+.band h2{max-width:16ch;font-size:clamp(2rem,4.6vw,3.6rem)}
+.band p{max-width:46ch;color:var(--mute);margin:16px 0 0}
+.band.hall::after{background:linear-gradient(0deg,rgba(4,7,12,.92) 0,rgba(4,7,12,.5) 45%,rgba(4,7,12,0) 100%)}
+.band.hall{align-items:flex-end;padding-block:clamp(28px,5vw,56px)}
+
+/* method */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:34px 36px;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--line);padding-top:18px}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font:500 12px var(--mono);letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
+.steps h3{font-size:1.2rem;font-weight:600;margin-bottom:8px}
+.steps p{margin:0;color:var(--mute);font-size:.97rem}
+
+/* brief */
+.brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.brief{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
+legend{padding:0;margin-bottom:10px;font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+label.f{display:block;margin-bottom:18px;font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:8px;padding:11px 12px;background:var(--panel);border:1px solid var(--line);border-radius:2px;color:var(--ink);font:400 15px var(--body);letter-spacing:0;text-transform:none}
+label.f textarea{min-height:84px;resize:vertical}
+.out{position:relative;background:#050d14;border:1px solid var(--line);padding:22px 22px 70px;min-height:320px}
+.out pre{margin:0;font:400 13.5px/1.75 var(--mono);color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.out .btn{position:absolute;right:16px;bottom:16px}
+.out .note{position:absolute;left:22px;bottom:22px;right:150px;font:400 12px/1.4 var(--body);color:var(--mute)}
+
+footer{border-top:1px solid var(--line);padding-block:34px 44px;color:var(--mute);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px}
+footer p{margin:0;max-width:64ch}
+
+.feed{margin-top:6px;height:128px;overflow:hidden;padding:10px 14px;background:var(--panel);border:1px solid var(--line);font:400 11.5px/1.75 var(--mono);display:flex;flex-direction:column;justify-content:flex-end}
+.feed .fl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:fin .4s ease-out}
+.fl.bad{color:#ff8f80}.fl.ok{color:#7fdfee}.fl.dim{color:var(--mute)}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}}
+.laptop{transition:filter .3s}
+.stage.hot .laptop{filter:drop-shadow(0 0 7cqw rgba(56,225,245,.5))}
+@media(max-width:920px){.globe-col{order:-1}}
+.band.city{align-items:flex-start;padding-block:clamp(36px,6vw,80px);min-height:clamp(400px,46vw,540px)}
+.report{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.report{grid-template-columns:minmax(0,1fr)}}
+.rp{color:var(--mute);margin:16px 0 22px;max-width:52ch}
+.tick{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tick li{position:relative;padding-left:28px}
+.tick li::before{content:"";position:absolute;left:1px;top:.5em;width:12px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.finding{background:var(--panel);border:1px solid var(--line);padding:26px;box-shadow:0 0 70px rgba(56,225,245,.07);min-width:0}
+.fh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:14px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.sev{padding:3px 9px;border:1px solid var(--threat);color:var(--threat);font-weight:600}
+.finding h3{font-size:1.3rem;margin-bottom:16px}
+.finding dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0 0 16px;font-size:.95rem}
+.finding dt{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.finding dd{margin:0;overflow-wrap:anywhere}
+.finding pre{margin:0 0 16px;padding:14px;background:#04090f;border:1px solid var(--line);font:400 12.5px/1.7 var(--mono);color:#9fdfee;overflow-x:auto}
+.finding .fix{border-left:2px solid var(--ok);padding:2px 0 2px 14px;font-size:.95rem}
+.finding .fix b{color:var(--ok);font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-right:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#hero" aria-label="Digital Security home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z"/><path d="M8.5 12.2l2.5 2.5 4.5-5"/></svg>
+      Digital Security
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a class="l" href="#services">Services</a>
+      <a class="l" href="#terminal">Terminal</a>
+      <a class="l" href="#method">Method</a>
+      <a class="btn sm" href="#scope">Scope a test</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Penetration testing · Red team · Cloud review</p>
+        <h1>Break in before <em>they do.</em></h1>
+        <p class="lead">Digital Security attacks your web apps, networks and cloud accounts the way a real adversary would, then hands your team a clear fix for every weakness we find.</p>
+        <div class="cta">
+          <a class="btn solid" href="#scope">Scope a test</a>
+          <a class="btn" href="#terminal">Open the terminal</a>
+        </div>
+        <p class="refs">Methodology references<br><b>OWASP</b> · <b>PTES</b> · <b>MITRE ATT&amp;CK</b> · <b>NIST SP 800-115</b></p>
+      </div>
+      <div class="globe-col">
+        <div class="globe-wrap">
+          <canvas id="globe" tabindex="0" role="img" aria-label="Interactive globe with simulated internet traffic between cities. Drag to rotate, click a city node for details, or use the arrow keys."></canvas>
+          <div class="hud tl"><span>Probes blocked</span><b id="c-blocked">12,408</b></div>
+          <div class="hud tr"><button class="btn sm" id="spin" type="button">Pause spin</button></div>
+          <div class="hud bl">
+            <span><i class="dot" style="background:var(--accent);box-shadow:0 0 8px var(--accent)"></i>Encrypted traffic</span>
+            <span><i class="dot" style="background:var(--threat);box-shadow:0 0 8px var(--threat)"></i>Blocked probe</span>
+          </div>
+          <div class="hud br"><span>Packets inspected</span><b id="c-packets">3,184,220</b>Drag to rotate · click a node</div>
+          <div class="gtip" id="gtip"></div>
+        </div>
+        <div class="ncard" id="ncard" aria-live="polite">
+          <div><small>Node</small><strong id="nc-name">Select a city</strong></div>
+          <div><small>Blocked today</small><strong id="nc-blk">–</strong></div>
+          <div><small>Round trip</small><strong id="nc-rtt">–</strong></div>
+        </div>
+        <div class="feed" id="feed" aria-hidden="true"><div class="fl dim">Listening for traffic (simulated)…</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <header class="sec-h">
+      <p class="eyebrow">What we test</p>
+      <h2>Every way in, tested the way an attacker would try it.</h2>
+      <p>Each engagement starts from a signed scope and ends with evidence, reproduction steps and fixes your developers can act on.</p>
+    </header>
+    <div class="svc-grid">
+      <article class="svc">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+        <h3>Web application testing</h3><p>Authentication, session handling, injection, access control and business logic flaws, checked against the OWASP Top 10 and beyond.</p>
+      </article>
+      <article class="svc">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="5"/><rect x="3" y="16" width="6" height="5"/><rect x="15" y="16" width="6" height="5"/><path d="M12 8v4M6 16v-4h12v4"/></svg>
+        <h3>Network and infrastructure</h3><p>External and internal testing of exposed services, segmentation, directory services and the paths between them.</p>
+      </article>
+      <article class="svc">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/></svg>
+        <h3>Cloud security review</h3><p>Identity and access policies, storage exposure, network rules and secrets handling across AWS, Azure and Google Cloud.</p>
+      </article>
+      <article class="svc">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+        <h3>Mobile and API testing</h3><p>iOS and Android apps plus the APIs behind them: local storage, certificate pinning, token handling and server-side checks.</p>
+      </article>
+      <article class="svc">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+        <h3>Red team exercises</h3><p>Goal-based simulations that test your people, processes and detection together, with a debrief for your defenders.</p>
+      </article>
+      <article class="svc">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 10-3 6.2M20 5v5h-5"/></svg>
+        <h3>Retesting and remediation support</h3><p>Once fixes ship we attack the same weaknesses again and confirm in writing that each one is closed.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="terminal" style="padding-top:0">
+  <div class="wrap">
+    <header class="sec-h">
+      <p class="eyebrow">Inside an engagement</p>
+      <h2>Watch a test run, then run one yourself.</h2>
+      <p>This terminal is a simulation against a fictional target. Type <code>help</code> or tap a command below.</p>
+    </header>
+    <div class="stage" id="stage">
+      <svg class="scene" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060a"/><stop offset="1" stop-color="#0b1824"/></linearGradient>
+          <linearGradient id="hoodfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b10"/><stop offset=".55" stop-color="#0d1822"/><stop offset="1" stop-color="#1a3342"/></linearGradient>
+          <linearGradient id="deskfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a141d"/><stop offset="1" stop-color="#03060a"/></linearGradient>
+          <radialGradient id="glow" cx="400" cy="330" r="320" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#38e1f5" stop-opacity=".5"/><stop offset="1" stop-color="#38e1f5" stop-opacity="0"/></radialGradient>
+          <radialGradient id="backlight" cx="402" cy="140" r="250" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2d7f9c" stop-opacity=".55"/><stop offset=".55" stop-color="#16465c" stop-opacity=".22"/><stop offset="1" stop-color="#16465c" stop-opacity="0"/></radialGradient>
+          <radialGradient id="lining" cx="402" cy="124" r="84" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000"/><stop offset=".6" stop-color="#010306"/><stop offset="1" stop-color="#14303f"/></radialGradient>
+          <radialGradient id="faceshade" cx="402" cy="125" r="90" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#03070b"/></radialGradient>
+          <filter id="b6" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter>
+          <filter id="b28" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="26"/></filter>
+          <clipPath id="fig"><path d="M110 500L130 300C150 245 240 215 336 196C316 176 306 152 306 124C306 58 346 22 402 22C458 22 498 58 498 124C498 152 488 176 468 196C564 215 654 245 674 300L694 500Z"/></clipPath>
+        </defs>
+        <rect width="800" height="500" fill="url(#wall)"/>
+        <g id="bokeh" filter="url(#b6)"></g>
+        <g fill="#03060a" opacity=".82">
+          <rect y="40" width="800" height="12"/><rect y="66" width="800" height="12"/><rect y="92" width="800" height="12"/><rect y="118" width="800" height="12"/><rect y="144" width="800" height="12"/><rect y="170" width="800" height="12"/><rect y="196" width="800" height="12"/><rect y="222" width="800" height="12"/><rect y="248" width="800" height="12"/><rect y="274" width="800" height="12"/>
+        </g>
+        <circle cx="402" cy="140" r="250" fill="url(#backlight)"/>
+        <rect y="436" width="800" height="64" fill="url(#deskfill)"/>
+        <path d="M0 436H800" stroke="#38e1f5" stroke-opacity=".18"/>
+        <ellipse cx="400" cy="446" rx="300" ry="20" fill="#38e1f5" opacity=".3" filter="url(#b28)"/>
+        <path d="M110 500L130 300C150 245 240 215 336 196C316 176 306 152 306 124C306 58 346 22 402 22C458 22 498 58 498 124C498 152 488 176 468 196C564 215 654 245 674 300L694 500Z" fill="url(#hoodfill)" stroke="#38e1f5" stroke-opacity=".22" stroke-width="1.2"/>
+        <rect width="800" height="500" fill="url(#glow)" clip-path="url(#fig)"/>
+        <g fill="none" stroke="#020508" stroke-width="3" stroke-linecap="round" opacity=".7">
+          <path d="M190 262C250 238 322 224 356 212"/><path d="M614 262C554 238 482 224 448 212"/><path d="M300 150C292 172 310 196 334 204"/><path d="M504 150C512 172 494 196 470 204"/>
+        </g>
+        <ellipse cx="402" cy="124" rx="68" ry="82" fill="url(#lining)"/>
+        <path d="M402 62C434 62 454 94 454 126C454 156 436 178 402 180C368 178 350 156 350 126C350 94 370 62 402 62Z" fill="#000" stroke="#38e1f5" stroke-opacity=".18" stroke-width="1.2"/>
+        <path d="M362 166C384 184 420 184 442 166" fill="none" stroke="#38e1f5" stroke-opacity=".6" stroke-width="2" filter="url(#b6)"/>
+        <g fill="none" stroke="#9cc4d3" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"><path d="M378 196L376 246"/><path d="M426 196L428 246"/></g>
+      </svg>
+      <div class="laptop">
+        <div class="lid">
+          <div class="screen" id="screen">
+            <div class="tbar"><i></i><i></i><i></i><span>operator@ds: ~/engagements/acme</span></div>
+            <div class="tout" id="tout" role="log" aria-label="Terminal output"></div>
+            <label class="tin"><span class="ps">operator@ds<b>:</b>~$</span><input id="tin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal command"></label>
+          </div>
+        </div>
+        <div class="base"></div>
+      </div>
+    </div>
+    <div class="chips" id="tchips">
+      <span class="lab">Try</span>
+      <button class="chip" type="button" data-cmd="help">help</button>
+      <button class="chip" type="button" data-cmd="scan">scan</button>
+      <button class="chip" type="button" data-cmd="report">report</button>
+      <button class="chip" type="button" data-cmd="services">services</button>
+      <button class="chip" type="button" data-cmd="clear">clear</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-label="Attackers need one way in">
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2>Attackers need one way in. We look for all of them.</h2>
+    <p>Move your pointer across the rain. Every column is a stream of traffic somebody could be abusing right now.</p>
+  </div>
+</section>
+
+<section class="sec" id="method" style="padding-bottom:0">
+  <div class="wrap">
+    <header class="sec-h">
+      <p class="eyebrow">How an engagement runs</p>
+      <h2>Controlled, documented and repeatable.</h2>
+      <p>Six stages from first call to confirmed fix. Production systems are handled with care, and nothing is tested without written permission.</p>
+    </header>
+  </div>
+</section>
+<section class="band hall" aria-label="Server hall">
+  <canvas id="hall" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2>Your infrastructure, tested end to end.</h2>
+    <p>Racks, cloud accounts and the links between them. We map what is exposed, then prove what is exploitable.</p>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <ol class="steps">
+      <li><h3>Scoping and rules of engagement</h3><p>We agree on targets, test windows, contacts and what is off limits, and put it in writing.</p></li>
+      <li><h3>Reconnaissance</h3><p>We map your exposed assets the way an outsider would, from domains and services to leaked credentials.</p></li>
+      <li><h3>Vulnerability discovery</h3><p>Automated tooling finds the known issues. Manual testing finds the logic flaws tools miss.</p></li>
+      <li><h3>Controlled exploitation</h3><p>We confirm which weaknesses are real, show how far an attacker could go and stop short of damage.</p></li>
+      <li><h3>Report and walkthrough</h3><p>Findings ranked by risk, each with evidence, reproduction steps and a fix. We walk your team through it live.</p></li>
+      <li><h3>Retest</h3><p>After your team fixes the issues, we try again and confirm what is closed.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="report" style="padding-top:0">
+  <div class="wrap report">
+    <div>
+      <p class="eyebrow">What you receive</p>
+      <h2>Findings your developers can act on the same day.</h2>
+      <p class="rp">Every issue in the report is written so someone who was not in the room can reproduce it and fix it. This is a sample entry with made-up data.</p>
+      <ul class="tick">
+        <li>Risk rating with the reasoning behind it</li>
+        <li>Exact steps and requests to reproduce the issue</li>
+        <li>A specific fix, not a link to a generic guide</li>
+        <li>A retest to confirm the fix works</li>
+      </ul>
+    </div>
+    <article class="finding" aria-label="Sample finding">
+      <div class="fh"><span>Finding DS-014 · sample</span><span class="sev">High</span></div>
+      <h3>Session tokens remain valid after logout</h3>
+      <dl>
+        <dt>Where</dt><dd>POST /api/v2/auth/logout</dd>
+        <dt>Impact</dt><dd>A stolen token keeps working after the user signs out, so an attacker keeps access to the account.</dd>
+      </dl>
+<pre>$ curl -H "Authorization: Bearer eyJ…" \
+    https://staging.acme.example/api/v2/me
+HTTP/1.1 200 OK   # still valid after logout</pre>
+      <p class="fix"><b>Fix</b>Revoke the token server-side on logout and shorten its lifetime to 15 minutes.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band city" aria-label="Call to action">
+  <canvas id="city" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2>The city never sleeps. Neither do attackers.</h2>
+    <p>Tell us what you run and we will show you what an outsider sees.</p>
+    <p style="margin-top:26px"><a class="btn solid" href="#scope">Scope a test</a></p>
+  </div>
+</section>
+
+<section class="sec" id="scope">
+  <div class="wrap">
+    <header class="sec-h">
+      <p class="eyebrow">Start an engagement</p>
+      <h2>Build your scoping brief.</h2>
+      <p>Choose what you want tested and why. The brief on the right updates as you go. Copy it and send it to us to get a quote.</p>
+    </header>
+    <div class="brief">
+      <form id="bform" onsubmit="return false">
+        <fieldset>
+          <legend>What should we test</legend>
+          <div class="chipset">
+            <button class="chip" type="button" data-group="scope" data-v="Web application" aria-pressed="true">Web app</button>
+            <button class="chip" type="button" data-group="scope" data-v="API" aria-pressed="false">API</button>
+            <button class="chip" type="button" data-group="scope" data-v="Internal network" aria-pressed="false">Internal network</button>
+            <button class="chip" type="button" data-group="scope" data-v="External network" aria-pressed="false">External network</button>
+            <button class="chip" type="button" data-group="scope" data-v="Cloud accounts" aria-pressed="false">Cloud</button>
+            <button class="chip" type="button" data-group="scope" data-v="Mobile app" aria-pressed="false">Mobile app</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Why now</legend>
+          <div class="chipset">
+            <button class="chip" type="button" data-group="goal" data-v="Pre-launch check" aria-pressed="true">Pre-launch check</button>
+            <button class="chip" type="button" data-group="goal" data-v="Compliance (SOC 2, ISO 27001 or PCI DSS)" aria-pressed="false">Compliance</button>
+            <button class="chip" type="button" data-group="goal" data-v="Red team exercise" aria-pressed="false">Red team</button>
+            <button class="chip" type="button" data-group="goal" data-v="Retest after fixes" aria-pressed="false">Retest</button>
+            <button class="chip" type="button" data-group="goal" data-v="After an incident" aria-pressed="false">After an incident</button>
+          </div>
+        </fieldset>
+        <label class="f" for="b-co">Company<input id="b-co" type="text" placeholder="Acme Ltd" autocomplete="organization"></label>
+        <label class="f" for="b-when">Timeline
+          <select id="b-when">
+            <option>Within 2 weeks</option><option selected>Within 4 weeks</option><option>This quarter</option><option>Just exploring</option>
+          </select>
+        </label>
+        <label class="f" for="b-notes">Anything we should know<textarea id="b-notes" placeholder="Technology stack, number of environments, past findings"></textarea></label>
+      </form>
+      <div class="out">
+        <pre id="brief" aria-live="polite"></pre>
+        <p class="note">This page sends nothing. Copy the brief and email it to us.</p>
+        <button class="btn solid sm" id="copy" type="button">Copy brief</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Test only systems you own or have written permission to test. Everything in the globe and the terminal on this page is simulated, and the addresses use ranges reserved for documentation.</p>
+    <p>© Digital Security</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
