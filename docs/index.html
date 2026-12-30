@@ -203,7 +203,7 @@ footer p{margin:0;max-width:64ch}
 .lout::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 30%,rgba(190,240,255,.2) 48%,transparent 62%);background-size:260% 100%;background-position:calc(var(--sp,0) * 100%) 0}
 .cam{position:absolute;left:50%;top:.9%;width:.7%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#0f1a24;box-shadow:inset 0 0 0 1px #1f2f3d}
 .screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:calc(var(--w) * .006);background:#060d16;color:var(--ink);font:400 calc(var(--w) / 76)/1.45 var(--body)}
-.dim{position:absolute;inset:0;background:#02050a;opacity:calc(1 - var(--on,0));pointer-events:none;z-index:5}
+.scroff{position:absolute;inset:0;background:#02050a;opacity:calc(1 - var(--on,0));pointer-events:none;z-index:5}
 .app{display:grid;grid-template-columns:11em minmax(0,1fr);height:100%}
 .side{background:#050b12;border-right:1px solid #12222f;padding:1.1em .8em;display:flex;flex-direction:column;gap:.35em}
 .side .lg{display:flex;align-items:center;gap:.55em;font:700 1.15em var(--display);margin-bottom:1.1em}
@@ -249,11 +249,11 @@ footer p{margin:0;max-width:64ch}
 .ring{display:grid;place-items:center;text-align:center}
 .ring svg{width:7.5em}
 .ring b{display:block;font:700 1.1em var(--display);margin-top:.6em}
-.tl{list-style:none;margin:0;padding:0;display:grid;gap:.75em;font-size:.92em}
-.tl li{display:flex;gap:.7em;align-items:center}
-.tl i{width:.8em;height:.8em;border-radius:50%;border:2px solid #38e1f5;flex:none}
-.tl li.d i{background:#38e1f5;box-shadow:0 0 8px #38e1f5}
-.tl li.n{color:#5ef2a0}.tl li.n i{border-color:#5ef2a0;animation:blink 1.4s steps(2,jump-none) infinite}
+.tline{list-style:none;margin:0;padding:0;display:grid;gap:.75em;font-size:.92em}
+.tline li{display:flex;gap:.7em;align-items:center}
+.tline i{width:.8em;height:.8em;border-radius:50%;border:2px solid #38e1f5;flex:none}
+.tline li.d i{background:#38e1f5;box-shadow:0 0 8px #38e1f5}
+.tline li.n{color:#5ef2a0}.tl li.n i{border-color:#5ef2a0;animation:blink 1.4s steps(2,jump-none) infinite}
 .lg2{font:400 .85em/1.75 var(--mono)}
 .lg2 .a{color:#38e1f5}.lg2 .g{color:#5ef2a0}.lg2 .w{color:#ffb347}.lg2 .m{color:var(--mute)}
 .dl{margin-top:1em;display:inline-block;font:600 .95em var(--display);letter-spacing:.08em;text-transform:uppercase;padding:.7em 1.2em;border:1px solid #38e1f5;color:#38e1f5;border-radius:.2em}
@@ -437,7 +437,7 @@ HTTP/1.1 200 OK   # valid after logout</pre>
                     <h4>Report and retest <span class="chip2">Sample data</span></h4>
                     <div class="row3">
                       <div class="card ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="#14283a" stroke-width="9"/><circle cx="50" cy="50" r="36" fill="none" stroke="#38e1f5" stroke-width="9" stroke-linecap="round" stroke-dasharray="151.6 226.2" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" fill="#d9e6f0" font-size="20" font-weight="700" font-family="Chakra Petch,sans-serif">67%</text></svg><b>6 of 9 fixed</b></div>
-                      <div class="card"><h5>Engagement</h5><ul class="tl"><li class="d"><i></i>Scoping signed</li><li class="d"><i></i>Reconnaissance</li><li class="d"><i></i>Exploitation</li><li class="d"><i></i>Report delivered</li><li class="n"><i></i>Retest running</li></ul></div>
+                      <div class="card"><h5>Engagement</h5><ul class="tline"><li class="d"><i></i>Scoping signed</li><li class="d"><i></i>Reconnaissance</li><li class="d"><i></i>Exploitation</li><li class="d"><i></i>Report delivered</li><li class="n"><i></i>Retest running</li></ul></div>
                       <div class="card"><h5>Retest log</h5><div class="lg2"><div class="m">$ retest --finding DS-009</div><div class="g">PASS  fix confirmed</div><div class="m">$ retest --finding DS-014</div><div class="w">FAIL  token still valid</div><div class="m">$ retest --finding DS-021</div><div class="a">RUNNING…</div></div></div>
                     </div>
                     <span class="dl">Download report (PDF)</span>
@@ -445,7 +445,7 @@ HTTP/1.1 200 OK   # valid after logout</pre>
                 </div></div>
               </div>
             </div>
-            <div class="dim"></div>
+            <div class="scroff"></div>
           </div>
         </div>
       </div>
