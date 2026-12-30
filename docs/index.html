@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <title>Digital Security</title>
-<meta name="description" content="Dark-theme website for a penetration testing and cybersecurity firm. A draggable 3D globe shows simulated internet traffic and blocked attacks between city nodes with a live log feed. A hooded figure at a laptop with scrolling code over flowing light sits beside an interactive hacker terminal, with Matrix-style rain, a server corridor and a rainy neon skyline as cinematic scenes. Also a services list, an engagement method, a sample finding and a scoping brief builder. Similar to a cyberpunk security company landing page.">
+<meta name="description" content="Dark-theme website for a penetration testing and cybersecurity firm. A draggable 3D globe shows simulated internet traffic and blocked attacks between city nodes with a live log feed. A hooded figure at a laptop with scrolling code over flowing light sits beside an interactive hacker terminal, with Matrix-style rain, a server corridor and a rainy neon skyline as cinematic scenes. Also a scroll-driven 3D laptop that opens to show a security console dashboard, a services list, an engagement method, a sample finding and a scoping brief builder. Similar to a cyberpunk security company landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
@@ -183,6 +183,100 @@ footer p{margin:0;max-width:64ch}
 .finding pre{margin:0 0 16px;padding:14px;background:#04090f;border:1px solid var(--line);font:400 12.5px/1.7 var(--mono);color:#9fdfee;overflow-x:auto}
 .finding .fix{border-left:2px solid var(--ok);padding:2px 0 2px 14px;font-size:.95rem}
 .finding .fix b{color:var(--ok);font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-right:8px}
+
+/* console reel: scroll-driven 3D laptop */
+.reel{position:relative;height:430vh;--hh:60px;--ph:calc(100vh - var(--hh));--w:min(86vw,calc(var(--ph) * 1.2));--lh:calc(var(--w) * .625);--d:calc(var(--w) * .66)}
+@supports(height:100svh){.reel{--ph:calc(100svh - var(--hh))}}
+.pin{position:sticky;top:calc(var(--hh) + env(safe-area-inset-top,0px));height:var(--ph);overflow:hidden;perspective:2600px;perspective-origin:50% 40%;background:radial-gradient(ellipse 62% 58% at 50% 46%,rgba(56,225,245,calc(var(--o,0) * .17)),transparent 72%),var(--bg)}
+.reelhead{position:absolute;z-index:3;left:0;right:0;top:5%;text-align:center;pointer-events:none}
+.reelhead .eyebrow{justify-content:center}
+.reelhead h2{max-width:20ch;margin-inline:auto}
+.rig{position:absolute;left:50%;top:calc(50% + var(--lh) / 2 + 1.5%);width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.base{position:absolute;left:calc(var(--w) / -2);top:0;width:var(--w);height:var(--d);transform-origin:50% 0;transform:rotateX(90deg);border-radius:0 0 calc(var(--w) * .014) calc(var(--w) * .014);background:linear-gradient(180deg,#1b242d,#0d1319 70%,#0a0f14);box-shadow:inset 0 0 0 1px #26313c}
+.base::before{content:"";position:absolute;left:6%;right:6%;top:7%;height:52%;border-radius:calc(var(--w) * .006);background-color:#02050a;background-image:repeating-linear-gradient(90deg,transparent 0 calc(7.14% - 3px),#02050a calc(7.14% - 3px) 7.14%),repeating-linear-gradient(0deg,transparent 0 calc(16.66% - 3px),#02050a calc(16.66% - 3px) 16.66%),linear-gradient(#142330,#0b1620);box-shadow:inset 0 0 40px rgba(56,225,245,.12),0 0 24px rgba(56,225,245,.1)}
+.base::after{content:"";position:absolute;left:32%;width:36%;bottom:6%;height:26%;border-radius:calc(var(--w) * .008);border:1px solid #2a3948;background:linear-gradient(#111a22,#0c141b)}
+.lid{position:absolute;left:calc(var(--w) / -2);top:calc(var(--lh) * -1);width:var(--w);height:var(--lh);transform-origin:50% 100%;transform-style:preserve-3d;will-change:transform}
+.lface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:calc(var(--w) * .016) calc(var(--w) * .016) calc(var(--w) * .004) calc(var(--w) * .004)}
+.lin{background:#05080c;box-shadow:inset 0 0 0 1px #202b36,0 0 70px rgba(56,225,245,calc(var(--o,0) * .22));padding:2.2% 2.2% 3.2%}
+.lout{transform:rotateY(180deg);background:linear-gradient(115deg,#1d2831 0%,#2b3843 34%,#18222b 52%,#26323d 100%);box-shadow:inset 0 0 0 1px #2e3b47;display:grid;place-items:center}
+.lout svg{width:9%;stroke:#38e1f5;fill:none;stroke-width:1.5;filter:drop-shadow(0 0 10px rgba(56,225,245,.6));opacity:.9}
+.lout::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 30%,rgba(190,240,255,.2) 48%,transparent 62%);background-size:260% 100%;background-position:calc(var(--sp,0) * 100%) 0}
+.cam{position:absolute;left:50%;top:.9%;width:.7%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#0f1a24;box-shadow:inset 0 0 0 1px #1f2f3d}
+.screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:calc(var(--w) * .006);background:#060d16;color:var(--ink);font:400 calc(var(--w) / 76)/1.45 var(--body)}
+.dim{position:absolute;inset:0;background:#02050a;opacity:calc(1 - var(--on,0));pointer-events:none;z-index:5}
+.app{display:grid;grid-template-columns:11em minmax(0,1fr);height:100%}
+.side{background:#050b12;border-right:1px solid #12222f;padding:1.1em .8em;display:flex;flex-direction:column;gap:.35em}
+.side .lg{display:flex;align-items:center;gap:.55em;font:700 1.15em var(--display);margin-bottom:1.1em}
+.side .lg svg{width:1.6em;stroke:#38e1f5;fill:none;stroke-width:1.6}
+.side a{display:flex;align-items:center;gap:.6em;padding:.55em .7em;border-radius:.35em;color:var(--mute);font-size:.95em;text-decoration:none;pointer-events:none}
+.side a i{width:.55em;height:.55em;border-radius:50%;background:#25384a;flex:none}
+.side a.on{background:rgba(56,225,245,.1);color:var(--ink)}.side a.on i{background:#38e1f5;box-shadow:0 0 8px #38e1f5}
+.side .st{margin-top:auto;font:500 .78em var(--mono);color:var(--mute);letter-spacing:.06em}
+.mainp{display:flex;flex-direction:column;min-width:0;min-height:0}
+.topb{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:.8em 1.2em;border-bottom:1px solid #12222f;font:500 .85em var(--mono);color:var(--mute);white-space:nowrap}
+.topb b{color:var(--ink);font-weight:500}
+.live{display:inline-flex;align-items:center;gap:.5em;color:#5ef2a0}
+.live i{width:.6em;height:.6em;border-radius:50%;background:#5ef2a0;box-shadow:0 0 8px #5ef2a0;animation:blink 1.6s steps(2,jump-none) infinite}
+.sview{flex:1;min-height:0;overflow:hidden;position:relative}
+.sview::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3em;background:linear-gradient(transparent,#060d16);pointer-events:none}
+.scroller{padding:1.2em 1.4em 3em;will-change:transform;white-space:normal}
+.pnl{padding-bottom:2.2em}
+.pnl h4{margin:0 0 .9em;font:600 1.5em var(--display);display:flex;align-items:center;gap:.7em}
+.chip2{font:500 .5em var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);border:1px solid #1d3347;padding:.3em .7em;border-radius:99em}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9em;margin-bottom:.9em}
+.card{background:#09141f;border:1px solid #14283a;border-radius:.5em;padding:1em 1.1em;min-width:0}
+.card h5{margin:0 0 .7em;font:500 .8em var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.stat b{display:block;font:700 2.3em/1.1 var(--display)}
+.stat small{font:500 .8em var(--mono);color:var(--mute)}
+.stat .up{color:#ff8f80}.stat .dn{color:#5ef2a0}
+.row2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:.9em}
+.row3{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr);gap:.9em}
+.chart{width:100%;height:auto;display:block}
+.bars{display:grid;gap:.7em}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2em;gap:.7em;align-items:center;font-size:.9em}
+.bar i{display:block;height:.55em;border-radius:99em;background:linear-gradient(90deg,#1b8fa5,#38e1f5);box-shadow:0 0 10px rgba(56,225,245,.35)}
+.bar span:last-child{text-align:right;font-family:var(--mono);color:var(--mute)}
+.tbl{width:100%;border-collapse:collapse;font-size:.92em}
+.tbl th{text-align:left;font:500 .78em var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:.4em .5em .7em}
+.tbl td{padding:.62em .5em;border-top:1px solid #12222f;vertical-align:middle}
+.tbl tr.sel td{background:rgba(56,225,245,.07)}
+.pill{display:inline-block;font:600 .75em var(--mono);letter-spacing:.08em;padding:.2em .6em;border-radius:.25em;border:1px solid}
+.pill.h{color:#ff5d4a;border-color:#ff5d4a}.pill.m{color:#ffb347;border-color:#ffb347}.pill.l{color:#8197aa;border-color:#8197aa}
+.fx{color:#5ef2a0}.op{color:#ffb347}.nw{color:#ff8f80}
+.detail pre{margin:0 0 .8em;padding:.8em;background:#040a11;border:1px solid #12222f;border-radius:.35em;font:400 .82em/1.7 var(--mono);color:#9fdfee;white-space:pre-wrap;word-break:break-word}
+.detail p{margin:0;overflow-wrap:anywhere;font-size:.9em;border-left:2px solid #5ef2a0;padding-left:.8em}
+.detail p b{color:#5ef2a0;font:600 .85em var(--mono);letter-spacing:.1em;margin-right:.5em}
+.ring{display:grid;place-items:center;text-align:center}
+.ring svg{width:7.5em}
+.ring b{display:block;font:700 1.1em var(--display);margin-top:.6em}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:.75em;font-size:.92em}
+.tl li{display:flex;gap:.7em;align-items:center}
+.tl i{width:.8em;height:.8em;border-radius:50%;border:2px solid #38e1f5;flex:none}
+.tl li.d i{background:#38e1f5;box-shadow:0 0 8px #38e1f5}
+.tl li.n{color:#5ef2a0}.tl li.n i{border-color:#5ef2a0;animation:blink 1.4s steps(2,jump-none) infinite}
+.lg2{font:400 .85em/1.75 var(--mono)}
+.lg2 .a{color:#38e1f5}.lg2 .g{color:#5ef2a0}.lg2 .w{color:#ffb347}.lg2 .m{color:var(--mute)}
+.dl{margin-top:1em;display:inline-block;font:600 .95em var(--display);letter-spacing:.08em;text-transform:uppercase;padding:.7em 1.2em;border:1px solid #38e1f5;color:#38e1f5;border-radius:.2em}
+.cap{position:absolute;z-index:3;left:0;right:0;top:2.5%;text-align:center;opacity:0;pointer-events:none;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.cap h3{font-size:clamp(1.1rem,2vw,1.5rem);margin-bottom:4px}
+.cap p{margin:0 auto;color:var(--mute);max-width:52ch;font-size:.95rem}
+.reel.static{height:auto}
+.reel.static .pin{position:relative;top:0;height:calc(var(--lh) * 1.3 + 40px)}
+.reel.static .cap{position:static;opacity:1;margin:18px auto 0}
+.reel.static .reelhead{display:none}
+@media(max-width:760px){
+  .reel{--w:94vw;height:360vh}
+  .pin{perspective:1800px}
+  .screen{font-size:calc(var(--w) / 32)}
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{display:none}
+  .topb{padding:.6em .9em}
+  .scroller{padding:.9em 1em 3em}
+  .stat b{font-size:1.9em}
+  .tbl th:nth-child(3),.tbl td:nth-child(3){display:none}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row2,.row3{grid-template-columns:minmax(0,1fr)}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -195,6 +289,7 @@ footer p{margin:0;max-width:64ch}
     </a>
     <nav class="nav" aria-label="Sections">
       <a class="l" href="#services">Services</a>
+      <a class="l" href="#console">Console</a>
       <a class="l" href="#terminal">Terminal</a>
       <a class="l" href="#method">Method</a>
       <a class="btn sm" href="#scope">Scope a test</a>
@@ -273,6 +368,91 @@ footer p{margin:0;max-width:64ch}
         <h3>Retesting and remediation support</h3><p>Once fixes ship we attack the same weaknesses again and confirm in writing that each one is closed.</p>
       </article>
     </div>
+  </div>
+</section>
+
+
+<section class="reel" id="console" aria-label="Inside the Digital Security console">
+  <div class="pin" id="pin">
+    <div class="reelhead" id="reelhead">
+      <p class="eyebrow">The console</p>
+      <h2>Open it up and see what we see.</h2>
+    </div>
+    <div class="rig" id="rig" aria-hidden="true">
+      <div class="base"></div>
+      <div class="lid" id="lid">
+        <div class="lface lout"><svg viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z"/><path d="M8.5 12.2l2.5 2.5 4.5-5"/></svg></div>
+        <div class="lface lin">
+          <div class="screen">
+            <div class="cam"></div>
+            <div class="app">
+              <aside class="side">
+                <div class="lg"><svg viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6z"/><path d="M8.5 12.2l2.5 2.5 4.5-5"/></svg>Console</div>
+                <a class="on" href="#console"><i></i>Overview</a><a href="#console"><i></i>Assets</a><a href="#console"><i></i>Findings</a><a href="#console"><i></i>Reports</a><a href="#console"><i></i>Retests</a>
+                <div class="st">v1 · sample data</div>
+              </aside>
+              <div class="mainp">
+                <div class="topb"><span>Engagements / <b>Acme staging</b></span><span class="live"><i></i>Test in progress</span></div>
+                <div class="sview" id="sview"><div class="scroller" id="scroller">
+                  <section class="pnl">
+                    <h4>Attack surface <span class="chip2">Sample data</span></h4>
+                    <div class="stats">
+                      <div class="card stat"><h5>Assets found</h5><b>142</b><small class="up">+12 this week</small></div>
+                      <div class="card stat"><h5>Exposed services</h5><b>17</b><small class="up">+3 this week</small></div>
+                      <div class="card stat"><h5>Open findings</h5><b>9</b><small class="dn">-4 since retest</small></div>
+                      <div class="card stat"><h5>Critical</h5><b>2</b><small class="dn">-1 since retest</small></div>
+                    </div>
+                    <div class="row2">
+                      <div class="card"><h5>Exposed services, last 30 days</h5>
+                        <svg class="chart" viewBox="0 0 300 100" aria-hidden="true"><defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38e1f5" stop-opacity=".4"/><stop offset="1" stop-color="#38e1f5" stop-opacity="0"/></linearGradient></defs>
+                          <g stroke="#14283a" stroke-width="1"><path d="M0 20H300M0 45H300M0 70H300M0 95H300"/></g>
+                          <path d="M0 78L30 70L60 74L90 52L120 58L150 38L180 44L210 26L240 34L270 18L300 22V100H0Z" fill="url(#ar)"/>
+                          <path d="M0 78L30 70L60 74L90 52L120 58L150 38L180 44L210 26L240 34L270 18L300 22" fill="none" stroke="#38e1f5" stroke-width="2" stroke-linejoin="round"/>
+                          <circle cx="300" cy="22" r="4" fill="#fff"/></svg></div>
+                      <div class="card"><h5>Assets by type</h5><div class="bars">
+                        <div class="bar"><span>Web apps</span><i style="width:92%"></i><span>46</span></div>
+                        <div class="bar"><span>APIs</span><i style="width:76%"></i><span>38</span></div>
+                        <div class="bar"><span>Hosts</span><i style="width:62%"></i><span>31</span></div>
+                        <div class="bar"><span>Cloud</span><i style="width:54%"></i><span>27</span></div></div></div>
+                    </div>
+                  </section>
+                  <section class="pnl">
+                    <h4>Findings <span class="chip2">9 open</span></h4>
+                    <div class="row2">
+                      <div class="card"><table class="tbl"><thead><tr><th>Severity</th><th>Finding</th><th>Status</th></tr></thead><tbody>
+                        <tr><td><span class="pill h">High</span></td><td>Admin console reachable from the internet</td><td class="nw">New</td></tr>
+                        <tr class="sel"><td><span class="pill h">High</span></td><td>Session tokens valid after logout</td><td class="op">Open</td></tr>
+                        <tr><td><span class="pill m">Med</span></td><td>No rate limit on password reset</td><td class="op">Open</td></tr>
+                        <tr><td><span class="pill m">Med</span></td><td>Error pages reveal framework version</td><td class="fx">Fixed</td></tr>
+                        <tr><td><span class="pill m">Med</span></td><td>Verbose API errors leak SQL hints</td><td class="op">Open</td></tr>
+                        <tr><td><span class="pill l">Low</span></td><td>Outdated TLS cipher suite enabled</td><td class="fx">Fixed</td></tr></tbody></table></div>
+                      <div class="card detail"><h5>DS-014 · Session tokens</h5>
+<pre>$ curl -H "Authorization: Bearer eyJ…" \
+  https://staging.acme.example/api/v2/me
+HTTP/1.1 200 OK   # valid after logout</pre>
+                        <p><b>FIX</b>Revoke the token server-side on logout and cut its lifetime to 15 minutes.</p></div>
+                    </div>
+                  </section>
+                  <section class="pnl">
+                    <h4>Report and retest <span class="chip2">Sample data</span></h4>
+                    <div class="row3">
+                      <div class="card ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="#14283a" stroke-width="9"/><circle cx="50" cy="50" r="36" fill="none" stroke="#38e1f5" stroke-width="9" stroke-linecap="round" stroke-dasharray="151.6 226.2" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" fill="#d9e6f0" font-size="20" font-weight="700" font-family="Chakra Petch,sans-serif">67%</text></svg><b>6 of 9 fixed</b></div>
+                      <div class="card"><h5>Engagement</h5><ul class="tl"><li class="d"><i></i>Scoping signed</li><li class="d"><i></i>Reconnaissance</li><li class="d"><i></i>Exploitation</li><li class="d"><i></i>Report delivered</li><li class="n"><i></i>Retest running</li></ul></div>
+                      <div class="card"><h5>Retest log</h5><div class="lg2"><div class="m">$ retest --finding DS-009</div><div class="g">PASS  fix confirmed</div><div class="m">$ retest --finding DS-014</div><div class="w">FAIL  token still valid</div><div class="m">$ retest --finding DS-021</div><div class="a">RUNNING…</div></div></div>
+                    </div>
+                    <span class="dl">Download report (PDF)</span>
+                  </section>
+                </div></div>
+              </div>
+            </div>
+            <div class="dim"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cap" data-a=".5" data-b=".67"><h3>Map the attack surface</h3><p>Every domain, service and cloud asset an outsider can reach, found before they find it.</p></div>
+    <div class="cap" data-a=".69" data-b=".83"><h3>Prove what is exploitable</h3><p>Each finding is confirmed by hand, with the exact request and response as evidence.</p></div>
+    <div class="cap" data-a=".85" data-b="1.2"><h3>Hand over a fix list</h3><p>A ranked report your developers can act on, then a retest to confirm each fix.</p></div>
   </div>
 </section>
 

@@ -325,6 +325,35 @@ function whenVisible(el, frame) {
   $('spin').addEventListener('click', e => { paused = !paused; e.currentTarget.textContent = paused ? 'Resume spin' : 'Pause spin'; });
 })();
 
+/* ---------- console reel ---------- */
+(() => {
+  const reel = $('console'), pin = $('pin'), rig = $('rig'), lid = $('lid'), scr = $('scroller'), view = $('sview'), head = $('reelhead');
+  const caps = [...reel.querySelectorAll('.cap')];
+  const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const sm = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  if (RM) reel.classList.add('static');
+  let W = 1000, maxS = 0, raf = 0;
+  function render() {
+    let p = 1;
+    if (!RM) { const top = parseFloat(getComputedStyle(pin).top) || 0, total = reel.offsetHeight - pin.offsetHeight; p = cl((top - reel.getBoundingClientRect().top) / total); }
+    const o = ease(cl(p / .4)), s = RM ? 0 : cl((p - .46) / .54);
+    const a = lerp(50, 11, o), b = lerp(-24, 0, o), sc = lerp(.5, 1, o), ang = lerp(-90, 12, o);
+    const ty = -(.3125 * W + .26 * W * sc) * (1 - o);
+    rig.style.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,0) rotateX(' + (-a).toFixed(2) + 'deg) rotateY(' + b.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+    lid.style.transform = 'rotateX(' + ang.toFixed(2) + 'deg) translateZ(-1.5px)';
+    scr.style.transform = 'translate3d(0,' + (-s * maxS).toFixed(1) + 'px,0)';
+    pin.style.setProperty('--o', o.toFixed(3)); pin.style.setProperty('--on', sm(.2, .4, p).toFixed(3)); pin.style.setProperty('--sp', p.toFixed(3));
+    head.style.opacity = (1 - sm(.06, .24, p)).toFixed(3);
+    if (!RM) caps.forEach(c => { const ca = +c.dataset.a, cb = +c.dataset.b; c.style.opacity = (sm(ca, ca + .04, p) * (1 - sm(cb - .04, cb, p))).toFixed(3); });
+  }
+  const measure = () => { W = lid.offsetWidth || W; maxS = Math.max(0, scr.offsetHeight - view.clientHeight); render(); };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); }, { passive: true });
+  addEventListener('resize', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  measure();
+})();
+
 /* ---------- photo parallax, typing glow, code wall ---------- */
 (() => {
   const stage = $('stage'), img = stage.querySelector('img'), term = $('screen');
